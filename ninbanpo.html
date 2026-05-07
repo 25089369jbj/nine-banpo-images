@@ -55,11 +55,7 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans KR',sans-
 
 .acc-list { padding:14px 14px 40px; display:flex; flex-direction:column; gap:8px; }
 .acc-item { border-radius:10px; overflow:hidden; border:0.5px solid var(--border); }
-.acc-header {
-  background:var(--bg2); padding:15px 16px;
-  display:flex; align-items:center; justify-content:space-between;
-  cursor:pointer; transition:background 0.2s;
-}
+.acc-header { background:var(--bg2); padding:15px 16px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; transition:background 0.2s; }
 .acc-header:active { background:var(--bg3); }
 .acc-title { font-family:'Noto Serif KR',serif; font-size:14px; font-weight:600; }
 .acc-sub { font-size:10px; color:var(--text-muted); margin-top:2px; }
@@ -70,45 +66,80 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans KR',sans-
 
 .sec-title { font-size:10px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin:16px 0 10px; padding-bottom:6px; border-bottom:0.5px solid var(--border); }
 .sec-title:first-child { margin-top:0; }
-
 .info-table { width:100%; border-collapse:collapse; }
 .info-table td { padding:10px 4px; font-size:13px; border-bottom:0.5px solid rgba(255,255,255,0.05); vertical-align:top; line-height:1.6; }
 .info-table tr:last-child td { border-bottom:none; }
 .info-table td.label { color:var(--text-muted); font-size:11px; white-space:nowrap; width:80px; }
 .info-table td.hl { color:var(--gold); font-weight:500; }
-
 .floor-table { width:100%; border-collapse:collapse; margin-bottom:14px; }
 .floor-table th { background:var(--gold); color:var(--bg); font-size:11px; font-weight:700; padding:9px 8px; text-align:center; }
 .floor-table td { padding:9px 8px; font-size:12px; text-align:center; border-bottom:0.5px solid rgba(255,255,255,0.05); }
 .floor-table tr.star td { color:var(--gold); font-weight:600; }
 .floor-table tr.total td { background:var(--bg3); font-weight:700; color:var(--gold); }
-
 .premium-list { display:flex; flex-direction:column; gap:8px; }
 .premium-item { background:var(--bg3); border-radius:8px; padding:12px; display:flex; gap:10px; }
 .premium-num { background:var(--gold); color:var(--bg); font-size:10px; font-weight:700; padding:3px 7px; border-radius:20px; white-space:nowrap; flex-shrink:0; height:fit-content; }
 .premium-text { font-size:13px; line-height:1.6; }
 .premium-text strong { color:var(--gold-light); }
-
 .chip { display:inline-block; background:rgba(201,168,76,0.12); border:0.5px solid rgba(201,168,76,0.4); color:var(--gold); font-size:11px; padding:4px 10px; border-radius:20px; margin:3px 3px 3px 0; }
-
 .notice-box { background:rgba(201,168,76,0.08); border:0.5px solid rgba(201,168,76,0.3); border-radius:10px; padding:13px; font-size:12px; line-height:1.7; color:var(--text-muted); margin-top:12px; }
 .notice-box strong { color:var(--gold); }
 
+/* ── 도면 층 버튼 ── */
 .fp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-.fp-btn { background:var(--bg3); border:0.5px solid var(--border); border-radius:10px; padding:16px 8px; text-align:center; font-family:'Noto Serif KR',serif; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.fp-btn { background:var(--bg3); border:0.5px solid var(--border); border-radius:10px; padding:18px 8px; text-align:center; font-family:'Noto Serif KR',serif; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; color:var(--text); }
 .fp-btn:active { color:var(--gold); transform:scale(0.97); }
-.fp-btn.full { grid-column:span 3; background:rgba(201,168,76,0.08); border-color:var(--gold-dark); color:var(--gold); font-size:13px; padding:13px; }
-.fp-viewer-wrap { width:100%; overflow:hidden; border-radius:10px; border:0.5px solid var(--border); background:#fff; touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; min-height:200px; margin-top:12px; }
-.fp-viewer-img { width:100%; display:block; transform-origin:0 0; pointer-events:none; }
-.fp-zoom-controls { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:10px; }
-.fp-zoom-btn { background:var(--bg3); border:0.5px solid var(--border); border-radius:8px; color:var(--gold); font-size:22px; width:46px; height:46px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
-.fp-zoom-btn:active { transform:scale(0.93); }
-.fp-zoom-label { font-size:12px; color:var(--text-muted); min-width:44px; text-align:center; }
-.fp-reset-btn { background:rgba(201,168,76,0.1); border:0.5px solid var(--gold-dark); border-radius:8px; color:var(--gold); font-size:11px; padding:0 14px; height:46px; display:flex; align-items:center; cursor:pointer; white-space:nowrap; }
+.fp-btn.full { grid-column:span 3; background:rgba(201,168,76,0.08); border-color:var(--gold-dark); color:var(--gold); font-size:13px; padding:14px; }
+
+/* ── 전체화면 모달 ── */
+.fp-modal {
+  display:none;
+  position:fixed; top:0; left:0; right:0; bottom:0;
+  background:#000;
+  z-index:999;
+  flex-direction:column;
+}
+.fp-modal.active { display:flex; }
+.fp-modal-header {
+  background:rgba(0,0,0,0.85);
+  padding:12px 14px;
+  display:flex; align-items:center; gap:12px;
+  border-bottom:0.5px solid var(--gold-dark);
+  flex-shrink:0;
+}
+.fp-modal-back {
+  width:36px; height:36px; border-radius:50%;
+  background:var(--bg2); border:0.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--gold); font-size:16px; flex-shrink:0;
+}
+.fp-modal-title { font-family:'Noto Serif KR',serif; font-size:15px; font-weight:600; color:#fff; }
+.fp-modal-sub { font-size:10px; color:var(--text-muted); margin-top:2px; }
+.fp-modal-body {
+  flex:1; overflow:hidden;
+  touch-action:none;
+  cursor:grab;
+  position:relative;
+}
+.fp-modal-body:active { cursor:grabbing; }
+.fp-modal-img {
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  object-fit:contain;
+  transform-origin:0 0;
+  pointer-events:none;
+  -webkit-user-drag:none;
+}
+.fp-modal-hint {
+  position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+  background:rgba(0,0,0,0.6); color:rgba(255,255,255,0.6);
+  font-size:11px; padding:6px 14px; border-radius:20px;
+  pointer-events:none; white-space:nowrap;
+  transition:opacity 0.5s;
+}
 
 .summary-img { width:100%; border-radius:8px; overflow:hidden; background:#fff; margin-bottom:10px; }
 .summary-img img { width:100%; display:block; }
-
 .contact-btns { display:flex; flex-direction:column; gap:10px; }
 .cta-btn { display:flex; align-items:center; justify-content:center; padding:15px; border-radius:12px; font-size:15px; font-weight:500; text-decoration:none; font-family:'Noto Sans KR',sans-serif; }
 .cta-btn:active { transform:scale(0.98); }
@@ -283,41 +314,20 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans KR',sans-
 
   <div class="acc-item">
     <div class="acc-header" onclick="toggle(this)">
-      <div><div class="acc-title">층별 도면</div><div class="acc-sub">Floor Plan</div></div>
+      <div><div class="acc-title">층별 도면</div><div class="acc-sub">Floor Plan · 탭하면 전체화면</div></div>
       <div class="acc-arrow">▾</div>
     </div>
     <div class="acc-body">
-      <div id="fp-step1">
-        <div class="fp-grid">
-          <div class="fp-btn full" onclick="openPlan('summary','전층 요약 · 평단가')">📊 전층 요약 · 평단가</div>
-          <div class="fp-btn" onclick="openPlan('b1','지하 1층 B1')">B1</div>
-          <div class="fp-btn" onclick="openPlan('f1','1층 1F')">1F</div>
-          <div class="fp-btn" onclick="openPlan('f2','2층 2F')">2F</div>
-          <div class="fp-btn" onclick="openPlan('f3','3층 3F')">3F</div>
-          <div class="fp-btn" onclick="openPlan('f4','4층 4F')">4F</div>
-          <div class="fp-btn" onclick="openPlan('f5','5층 5F')">5F</div>
-        </div>
-        <div class="notice-box" style="margin-top:12px">+ / − 또는 두 손가락으로 확대·축소 가능합니다.</div>
+      <div class="fp-grid">
+        <div class="fp-btn full" onclick="openModal('summary','전층 요약 · 평단가')">📊 전층 요약 · 평단가</div>
+        <div class="fp-btn" onclick="openModal('b1','지하 1층 B1')">B1</div>
+        <div class="fp-btn" onclick="openModal('f1','1층 1F')">1F</div>
+        <div class="fp-btn" onclick="openModal('f2','2층 2F')">2F</div>
+        <div class="fp-btn" onclick="openModal('f3','3층 3F')">3F</div>
+        <div class="fp-btn" onclick="openModal('f4','4층 4F')">4F</div>
+        <div class="fp-btn" onclick="openModal('f5','5층 5F')">5F</div>
       </div>
-      <div id="fp-step2" style="display:none">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-          <div onclick="closePlan()" style="width:34px;height:34px;border-radius:50%;background:var(--bg3);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);flex-shrink:0;font-size:15px">←</div>
-          <div>
-            <div style="font-size:14px;font-family:'Noto Serif KR',serif;font-weight:600" id="fp-title-label"></div>
-            <div style="font-size:10px;color:var(--text-muted)">두 손가락 또는 +/− 버튼으로 확대</div>
-          </div>
-        </div>
-        <div class="fp-viewer-wrap" id="fp-viewer">
-          <img class="fp-viewer-img" id="fp-img" src="" alt="도면" onload="resetZoom()"/>
-        </div>
-        <div class="fp-zoom-controls">
-          <div class="fp-zoom-btn" onclick="zoomOut()">−</div>
-          <div class="fp-zoom-label" id="fp-zoom-label">100%</div>
-          <div class="fp-zoom-btn" onclick="zoomIn()">+</div>
-          <div class="fp-reset-btn" onclick="resetZoom()">초기화</div>
-        </div>
-        <div class="notice-box" style="margin-top:12px;font-size:11px">※ 참고용 도면 · 설계변경 가능성 있음</div>
-      </div>
+      <div class="notice-box" style="margin-top:12px">※ 참고용 도면 · 설계변경 가능성 있음</div>
     </div>
   </div>
 
@@ -359,81 +369,170 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans KR',sans-
 
 </div>
 
+<!-- ── 도면 전체화면 모달 ── -->
+<div class="fp-modal" id="fp-modal">
+  <div class="fp-modal-header">
+    <div class="fp-modal-back" id="fp-back-btn">←</div>
+    <div>
+      <div class="fp-modal-title" id="fp-modal-title"></div>
+      <div class="fp-modal-sub">두 손가락으로 확대 · 더블탭으로 초기화</div>
+    </div>
+  </div>
+  <div class="fp-modal-body" id="fp-modal-body">
+    <img class="fp-modal-img" id="fp-modal-img" src="" alt="도면" onload="initModalZoom()"/>
+    <div class="fp-modal-hint" id="fp-hint">두 손가락으로 확대해보세요</div>
+  </div>
+</div>
+
 <script>
+// ── 아코디언 ──
 function toggle(header) {
-  const item = header.closest('.acc-item');
-  item.classList.toggle('open');
+  header.closest('.acc-item').classList.toggle('open');
 }
 
+// ── 도면 URL ──
 const G = 'https://raw.githubusercontent.com/25089369jbj/nine-banpo-images/main/';
 const floorUrls = {
   summary: G+'1.jpg',
   b1: G+'%EC%A1%B0%EC%9A%B0%EC%84%9D_%EB%82%98%EC%9D%B8%EB%B0%98%ED%8F%AC%20%EB%8F%84%EB%A9%B4%20%EC%88%98%EC%A0%95%202026%200423%20%EB%8B%A8%ED%86%A1%20%EC%84%B8%EB%A1%9C%ED%98%95-2.jpg',
   f1: G+'2.jpg', f2: G+'3.jpg', f3: G+'4.jpg', f4: G+'5.jpg', f5: G+'6.jpg'
 };
-function openPlan(key, title) {
-  document.getElementById('fp-step1').style.display='none';
-  document.getElementById('fp-step2').style.display='block';
-  document.getElementById('fp-title-label').textContent=title;
-  document.getElementById('fp-img').src=floorUrls[key];
-  resetZoom();
-}
-function closePlan() {
-  document.getElementById('fp-step2').style.display='none';
-  document.getElementById('fp-step1').style.display='block';
+
+// ── 모달 열기/닫기 ──
+function openModal(key, title) {
+  const modal = document.getElementById('fp-modal');
+  document.getElementById('fp-modal-title').textContent = title;
+  document.getElementById('fp-modal-img').src = floorUrls[key];
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  // 브라우저 히스토리에 상태 추가 (뒤로가기 지원)
+  history.pushState({ modal: true }, '');
+  // 힌트 3초 후 숨기기
+  const hint = document.getElementById('fp-hint');
+  hint.style.opacity = '1';
+  setTimeout(() => { hint.style.opacity = '0'; }, 3000);
 }
 
-let scale=1, posX=0, posY=0;
-const MIN_S=0.5, MAX_S=5;
-function applyTransform() {
-  document.getElementById('fp-img').style.transform=`translate(${posX}px,${posY}px) scale(${scale})`;
-  document.getElementById('fp-zoom-label').textContent=Math.round(scale*100)+'%';
+function closeModal() {
+  document.getElementById('fp-modal').classList.remove('active');
+  document.body.style.overflow = '';
+  resetModalZoom();
 }
-function resetZoom() { scale=1; posX=0; posY=0; applyTransform(); }
-function zoomIn() {
-  const v=document.getElementById('fp-viewer');
-  const cx=v.clientWidth/2, cy=v.clientHeight/2;
-  const ns=Math.min(scale*1.4,MAX_S);
-  posX=cx-(cx-posX)*(ns/scale); posY=cy-(cy-posY)*(ns/scale); scale=ns; applyTransform();
+
+// 뒤로가기 버튼 클릭
+document.getElementById('fp-back-btn').addEventListener('click', function() {
+  if (history.state && history.state.modal) {
+    history.back();
+  } else {
+    closeModal();
+  }
+});
+
+// 브라우저 뒤로가기
+window.addEventListener('popstate', function(e) {
+  const modal = document.getElementById('fp-modal');
+  if (modal.classList.contains('active')) {
+    closeModal();
+  }
+});
+
+// ── 모달 핀치줌 + 드래그 + 더블탭 ──
+let mScale = 1, mPosX = 0, mPosY = 0;
+const M_MIN = 0.5, M_MAX = 8;
+
+function applyModalTransform() {
+  document.getElementById('fp-modal-img').style.transform =
+    `translate(${mPosX}px, ${mPosY}px) scale(${mScale})`;
 }
-function zoomOut() {
-  const v=document.getElementById('fp-viewer');
-  const cx=v.clientWidth/2, cy=v.clientHeight/2;
-  const ns=Math.max(scale/1.4,MIN_S);
-  posX=cx-(cx-posX)*(ns/scale); posY=cy-(cy-posY)*(ns/scale); scale=ns; applyTransform();
+
+function initModalZoom() {
+  mScale = 1; mPosX = 0; mPosY = 0;
+  applyModalTransform();
 }
+
+function resetModalZoom() {
+  mScale = 1; mPosX = 0; mPosY = 0;
+  applyModalTransform();
+}
+
 (function() {
-  const viewer=document.getElementById('fp-viewer');
-  let lastDist=0,isDragging=false,dragStartX,dragStartY,lastTapTime=0;
-  viewer.addEventListener('touchstart',function(e) {
-    if(e.touches.length===2) { lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); e.preventDefault(); }
-    else if(e.touches.length===1) {
-      const now=Date.now();
-      if(now-lastTapTime<300) { scale>1.2?resetZoom():(scale=2.5,applyTransform()); lastTapTime=0; e.preventDefault(); return; }
-      lastTapTime=now; isDragging=true; dragStartX=e.touches[0].clientX-posX; dragStartY=e.touches[0].clientY-posY;
+  const body = document.getElementById('fp-modal-body');
+  let lastDist = 0, isDragging = false, dragSX, dragSY, lastTapTime = 0;
+
+  body.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 2) {
+      lastDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      isDragging = false;
+      e.preventDefault();
+    } else if (e.touches.length === 1) {
+      const now = Date.now();
+      if (now - lastTapTime < 300) {
+        mScale > 1.2 ? resetModalZoom() : (mScale = 3, applyModalTransform());
+        lastTapTime = 0;
+        e.preventDefault();
+        return;
+      }
+      lastTapTime = now;
+      isDragging = true;
+      dragSX = e.touches[0].clientX - mPosX;
+      dragSY = e.touches[0].clientY - mPosY;
     }
-  },{passive:false});
-  viewer.addEventListener('touchmove',function(e) {
-    if(e.touches.length===2) {
-      const dist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      const r=viewer.getBoundingClientRect();
-      const mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left, my=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
-      const ns=Math.max(MIN_S,Math.min(MAX_S,scale*(dist/lastDist)));
-      posX=mx-(mx-posX)*(ns/scale); posY=my-(my-posY)*(ns/scale); scale=ns; lastDist=dist; applyTransform(); e.preventDefault();
-    } else if(e.touches.length===1&&isDragging&&scale>1) {
-      posX=e.touches[0].clientX-dragStartX; posY=e.touches[0].clientY-dragStartY; applyTransform(); e.preventDefault();
+  }, {passive: false});
+
+  body.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 2) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      const r = body.getBoundingClientRect();
+      const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+      const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      const ns = Math.max(M_MIN, Math.min(M_MAX, mScale * (dist / lastDist)));
+      mPosX = mx - (mx - mPosX) * (ns / mScale);
+      mPosY = my - (my - mPosY) * (ns / mScale);
+      mScale = ns;
+      lastDist = dist;
+      applyModalTransform();
+      e.preventDefault();
+    } else if (e.touches.length === 1 && isDragging) {
+      mPosX = e.touches[0].clientX - dragSX;
+      mPosY = e.touches[0].clientY - dragSY;
+      applyModalTransform();
+      e.preventDefault();
     }
-  },{passive:false});
-  viewer.addEventListener('touchend',function() { isDragging=false; });
-  viewer.addEventListener('mousedown',function(e) { isDragging=true; dragStartX=e.clientX-posX; dragStartY=e.clientY-posY; e.preventDefault(); });
-  document.addEventListener('mousemove',function(e) { if(!isDragging) return; posX=e.clientX-dragStartX; posY=e.clientY-dragStartY; applyTransform(); });
-  document.addEventListener('mouseup',function() { isDragging=false; });
-  viewer.addEventListener('wheel',function(e) {
+  }, {passive: false});
+
+  body.addEventListener('touchend', function() { isDragging = false; });
+
+  // PC: 마우스 드래그 + 휠
+  body.addEventListener('mousedown', function(e) {
+    isDragging = true;
+    dragSX = e.clientX - mPosX;
+    dragSY = e.clientY - mPosY;
     e.preventDefault();
-    const r=viewer.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
-    const d=e.deltaY>0?0.85:1.18, ns=Math.max(MIN_S,Math.min(MAX_S,scale*d));
-    posX=mx-(mx-posX)*(ns/scale); posY=my-(my-posY)*(ns/scale); scale=ns; applyTransform();
-  },{passive:false});
+  });
+  document.addEventListener('mousemove', function(e) {
+    if (!isDragging) return;
+    mPosX = e.clientX - dragSX;
+    mPosY = e.clientY - dragSY;
+    applyModalTransform();
+  });
+  document.addEventListener('mouseup', function() { isDragging = false; });
+  body.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    const r = body.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    const d = e.deltaY > 0 ? 0.85 : 1.18;
+    const ns = Math.max(M_MIN, Math.min(M_MAX, mScale * d));
+    mPosX = mx - (mx - mPosX) * (ns / mScale);
+    mPosY = my - (my - mPosY) * (ns / mScale);
+    mScale = ns;
+    applyModalTransform();
+  }, {passive: false});
 })();
 </script>
 </body>
