@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>나인반포 · Nine Banpo</title>
+<!-- OG 태그 : 카톡/SNS 공유 미리보기 -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="래미안 트리니원 상가 나인반포"/>
+<meta property="og:description" content="반포 명품 상권 · 9호선 구반포역 직접 연결 · 조우석 팀장 010-2508-9369"/>
+<meta property="og:image" content="https://raw.githubusercontent.com/25089369jbj/nine-banpo-images/main/1_%EB%93%9C%EB%A1%A0%EC%83%B7%20%EB%8F%84%EB%A9%B4%20%ED%91%9C%EC%A7%80.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="ko_KR"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="래미안 트리니원 상가 나인반포"/>
+<meta name="twitter:description" content="반포 명품 상권 · 9호선 구반포역 직접 연결 · 조우석 팀장 010-2508-9369"/>
+<meta name="twitter:image" content="https://raw.githubusercontent.com/25089369jbj/nine-banpo-images/main/1_%EB%93%9C%EB%A1%A0%EC%83%B7%20%EB%8F%84%EB%A9%B4%20%ED%91%9C%EC%A7%80.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --gold-dark: #9a7530;
+    --bg: #0f0f0d;
+    --bg2: #1a1a16;
+    --bg3: #242420;
+    --text: #f0ece2;
+    --text-muted: #9a9480;
+    --border: rgba(201,168,76,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── NEW HEADER ── */
+  .top-bar {
+    background: linear-gradient(135deg, #111108 0%, #1c1c10 60%, #0f0f0a 100%);
+    display: flex; align-items: center;
+    padding: 0; overflow: hidden;
+    min-height: 82px; position: relative;
+    border-bottom: 1.5px solid var(--gold-dark);
+  }
+  .top-bar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+  .top-bar-photo {
+    width: 64px; height: 64px; flex-shrink: 0;
+    margin-left: 14px; border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--gold-dark);
+    box-shadow: 0 0 18px rgba(201,168,76,0.3);
+  }
+  .top-bar-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .top-bar-divider { width: 1px; height: 36px; background: var(--gold-dark); margin: 0 14px; flex-shrink: 0; opacity: 0.5; }
+  .top-bar-text { flex: 1; min-width: 0; }
+  .top-bar-text .brand-label { font-size: 8px; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 3px; }
+  .top-bar-text .title-ko { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-bar-text .title-en { font-size: 9px; color: var(--gold-light); letter-spacing: 1.5px; margin-top: 3px; opacity: 0.8; }
+  .top-bar-badge { flex-shrink: 0; margin-right: 14px; text-align: center; }
+  .top-bar-badge .badge-label { font-size: 7px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 3px; }
+  .top-bar-badge .badge-chip { background: rgba(201,168,76,0.15); border: 0.5px solid var(--gold-dark); color: var(--gold); font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
+
+  /* ── PROFILE STRIP ── */
+  .profile-strip { background: var(--bg2); padding: 11px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 0.5px solid var(--border); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--gold); flex-shrink: 0; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .profile-info .name { font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 600; color: var(--text); }
+  .profile-info .role { font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px; margin-top: 2px; }
+  .profile-info .phone { font-size: 12px; color: var(--gold); margin-top: 2px; font-weight: 500; }
+
+  /* ── YT / MENU ── */
+  .yt-section { padding: 14px 14px 0; }
+  .yt-label { font-size: 10px; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .yt-thumb-link { display: block; text-decoration: none; }
+  .yt-wrap { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 10px; overflow: hidden; border: 0.5px solid var(--border); }
+  .yt-wrap img { position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; }
+  .yt-play-btn { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.5); border-radius:12px; padding:8px 10px; }
+  .yt-thumb-link:active .yt-play-btn { background:rgba(255,0,0,0.7); }
+  .menu-section { padding: 16px 14px 30px; }
+  .menu-section .section-hint { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; padding-left: 2px; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .menu-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 12px; padding: 16px 12px; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+  .menu-card::before { content: ''; position: absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); opacity: 0; transition: opacity 0.2s; }
+  .menu-card:active { transform: scale(0.97); background: var(--bg3); }
+  .menu-card:active::before { opacity: 1; }
+  .menu-card .card-icon { font-size: 20px; margin-bottom: 8px; }
+  .menu-card .card-title { font-family: 'Noto Serif KR', serif; font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .menu-card .card-sub { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+  .menu-card.wide { grid-column: span 2; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .menu-card.wide .card-icon { font-size: 24px; margin-bottom: 0; flex-shrink: 0; }
+  .menu-card.wide .card-title { font-size: 14px; }
+
+  /* ── DETAIL ── */
+  .detail-header { background: var(--bg2); padding: 12px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 0.5px solid var(--border); position: sticky; top: 0; z-index: 10; }
+  .back-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--bg3); border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; font-size: 15px; color: var(--gold); transition: all 0.2s; }
+  .back-btn:active { background: var(--bg); transform: scale(0.95); }
+  .detail-header-title { font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 600; color: var(--text); }
+  .detail-header-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 1px; margin-top: 1px; }
+  .detail-body { padding: 18px 14px 40px; }
+
+  /* ── TABLES ── */
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .info-table th { background: var(--bg3); color: var(--gold); font-size: 11px; font-weight: 500; letter-spacing: 1px; text-align: left; padding: 10px 12px; border-bottom: 0.5px solid var(--border); }
+  .info-table td { padding: 11px 12px; font-size: 13px; color: var(--text); border-bottom: 0.5px solid rgba(255,255,255,0.05); vertical-align: top; line-height: 1.6; }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table td.label { color: var(--text-muted); font-size: 12px; white-space: nowrap; width: 90px; font-weight: 500; }
+  .info-table td.highlight { color: var(--gold); font-weight: 500; }
+  .sec-title { font-size: 10px; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; margin-top: 24px; padding-bottom: 8px; border-bottom: 0.5px solid var(--border); }
+  .sec-title:first-child { margin-top: 0; }
+  .premium-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .premium-item { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 10px; padding: 13px; display: flex; gap: 12px; align-items: flex-start; }
+  .premium-num { background: var(--gold); color: var(--bg); font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .premium-text { font-size: 13px; line-height: 1.6; color: var(--text); }
+  .premium-text strong { color: var(--gold-light); font-weight: 600; }
+  .contact-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .cta-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.2s; font-family: 'Noto Sans KR', sans-serif; border: none; }
+  .cta-btn:active { transform: scale(0.98); }
+  .cta-phone { background: var(--gold); color: var(--bg); }
+  .cta-kakao { background: #FEE500; color: #3A1D1D; }
+  .cta-youtube { background: #FF0000; color: #fff; }
+  .chip { display: inline-block; background: rgba(201,168,76,0.12); border: 0.5px solid rgba(201,168,76,0.4); color: var(--gold); font-size: 11px; padding: 4px 10px; border-radius: 20px; margin: 3px 3px 3px 0; }
+  .floor-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .floor-table th { background: var(--gold); color: var(--bg); font-size: 11px; font-weight: 700; padding: 10px 8px; text-align: center; }
+  .floor-table td { padding: 10px 8px; font-size: 12px; text-align: center; border-bottom: 0.5px solid rgba(255,255,255,0.05); color: var(--text); }
+  .floor-table tr.star td { color: var(--gold); font-weight: 600; }
+  .floor-table tr.total td { background: var(--bg3); font-weight: 700; color: var(--gold); }
+  .notice-box { background: rgba(201,168,76,0.08); border: 0.5px solid rgba(201,168,76,0.3); border-radius: 10px; padding: 13px; font-size: 12px; line-height: 1.7; color: var(--text-muted); margin-top: 16px; }
+  .notice-box strong { color: var(--gold); }
+
+  /* ── 도면 뷰어 ── */
+  .fp-floor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 4px; }
+  .fp-btn { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 10px; padding: 18px 10px; text-align: center; font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 600; color: var(--text); cursor: pointer; transition: all 0.2s; }
+  .fp-btn:active { background: var(--bg3); color: var(--gold); transform: scale(0.97); }
+  .fp-btn.summary-btn { grid-column: span 3; background: rgba(201,168,76,0.08); border-color: var(--gold-dark); color: var(--gold); font-size: 13px; padding: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .fp-viewer-wrap { width: 100%; overflow: hidden; border-radius: 10px; border: 0.5px solid var(--border); background: #fff; position: relative; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; min-height: 220px; }
+  .fp-viewer-wrap:active { cursor: grabbing; }
+  .fp-viewer-img { width: 100%; display: block; transform-origin: 0 0; pointer-events: none; -webkit-user-drag: none; }
+  .fp-zoom-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+  .fp-zoom-btn { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 8px; color: var(--gold); font-size: 22px; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; font-weight: 300; line-height: 1; }
+  .fp-zoom-btn:active { background: var(--bg3); transform: scale(0.93); }
+  .fp-zoom-label { font-size: 12px; color: var(--text-muted); min-width: 44px; text-align: center; }
+  .fp-reset-btn { background: rgba(201,168,76,0.1); border: 0.5px solid var(--gold-dark); border-radius: 8px; color: var(--gold); font-size: 11px; padding: 0 14px; height: 46px; display: flex; align-items: center; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .fp-reset-btn:active { background: rgba(201,168,76,0.2); }
+</style>
+</head>
+<body>
+<!-- SCREEN 0: MAIN -->
+<div class="screen active" id="screen-main">
+  <div class="top-bar">
+    <div class="top-bar-photo"><img src="data:image/jpeg;base64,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" alt="나인반포"/></div>
+    <div class="top-bar-divider"></div>
+    <div class="top-bar-text">
+      <div class="brand-label">Raemian Trinity One</div>
+      <div class="title-ko">상가 나인반포</div>
+      <div class="title-en">NINE BANPO · Commercial</div>
+    </div>
+    <div class="top-bar-badge">
+      <span class="badge-label">분양중</span>
+      <span class="badge-chip">🏆 반포</span>
+    </div>
+  </div>
+  <div class="profile-strip">
+    <div class="profile-info">
+      <div class="name">조우석 팀장</div>
+      <div class="role">상가 분양 담당 · Team Leader</div>
+      <div class="phone"><a href="tel:010-2508-9369" style="color:var(--gold);text-decoration:none;font-weight:600">📞 010-2508-9369</a></div>
+    </div>
+  </div>
+    <div class="yt-section">
+    <div class="yt-label">드론 영상</div>
+    <a class="yt-thumb-link" href="https://youtu.be/uhpMq5Dcslw" target="_blank">
+      <div class="yt-wrap">
+        <img src="https://img.youtube.com/vi/uhpMq5Dcslw/maxresdefault.jpg" alt="드론 영상" onerror="this.src='https://img.youtube.com/vi/uhpMq5Dcslw/hqdefault.jpg'"/>
+        <div class="yt-play-btn">
+          <svg viewBox="0 0 68 48" width="60" height="42">
+            <path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8 0 34 0 34 0S12.2 0 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 12.5 0 24 0 24s0 11.5 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.2 48 34 48 34 48s21.8 0 26.6-1.7c2.9-.8 5.1-3.1 5.9-6C68 35.5 68 24 68 24s0-11.5-1.5-16.3z" fill="#ff0000"/>
+            <path d="M27 34l18-10-18-10v20z" fill="#fff"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="menu-section">
+    <div class="section-hint">정보 카테고리 선택</div>
+    <div class="menu-grid">
+      <div class="menu-card" onclick="goTo('basic')"><div class="card-title">기본 정보</div><div class="card-sub">Basic Info</div></div>
+      <div class="menu-card" onclick="goTo('facility')"><div class="card-title">시설 정보</div><div class="card-sub">Facility</div></div>
+      <div class="menu-card" onclick="goTo('school')"><div class="card-title">학군 정보</div><div class="card-sub">Education</div></div>
+      <div class="menu-card" onclick="goTo('floor')"><div class="card-title">층별 면적</div><div class="card-sub">Area & Ceiling</div></div>
+      <div class="menu-card" onclick="goTo('location')"><div class="card-title">입지 특징</div><div class="card-sub">Location</div></div>
+      <div class="menu-card" onclick="goTo('premium')"><div class="card-title">프리미엄</div><div class="card-sub">Premium 7</div></div>
+      <div class="menu-card" onclick="goTo('floorplan')"><div class="card-title">층별 도면</div><div class="card-sub">Floor Plan</div></div>
+      <div class="menu-card" onclick="goTo('summary')"><div class="card-title">전체 요약</div><div class="card-sub">Summary Sheet</div></div>
+      <div class="menu-card wide" onclick="goTo('contact')"><div><div class="card-title">문의하기</div><div class="card-sub">전화 · 카카오톡 · 유튜브</div></div></div>
+    </div>
+  </div>
+</div>
+<!-- SCREEN 1: 기본 정보 -->
+<div class="screen" id="screen-basic">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">기본 정보</div><div class="detail-header-sub">BASIC INFO</div></div></div>
+  <div class="detail-body">
+    <table class="info-table">
+      <tr><td class="label">주소</td><td>서울특별시 서초구 반포동 1109번지 일대</td></tr>
+      <tr><td class="label">준공(예정)</td><td class="highlight">2026년 8월 (일자 미정)</td></tr>
+      <tr><td class="label">입주가능일</td><td>미정 (8~10월 예상)</td></tr>
+      <tr><td class="label">건물 규모</td><td>지하 3층 ~ 지상 5층<br>연면적 52,488㎡ (15,877평)</td></tr>
+      <tr><td class="label">호실 수</td><td>총 422실 (설계변경 중)</td></tr>
+      <tr><td class="label">동 구성</td><td>단지 내 상가 A·B·C 3개동<br>공동주택 총 17개동</td></tr>
+      <tr><td class="label">용도/전용률</td><td>근린생활시설 · 전용률 41.5%</td></tr>
+      <tr><td class="label">권장 업종</td><td>학원, 약국, 병·의원, 카페, 음식점, 운동시설 등</td></tr>
+      <tr><td class="label">권리금</td><td class="highlight">없음</td></tr>
+      <tr><td class="label">방향</td><td>남·북향 (출입구 방향 기준)</td></tr>
+    </table>
+    <div class="notice-box">※ 본 자료는 참고용이며 설계변경 등에 따라 일부 내용이 변경될 수 있습니다.<br>※ 가격(분양가/임대가) 확정 시 추가 자료 배포 예정</div>
+  </div>
+</div>
+
+<!-- SCREEN 2: 시설 정보 -->
+<div class="screen" id="screen-facility">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">시설 정보</div><div class="detail-header-sub">FACILITY</div></div></div>
+  <div class="detail-body">
+    <div class="sec-title">주요 시설</div>
+    <table class="info-table">
+      <tr><td class="label">주차대수</td><td>437대 (법정 268대)<br><span style="color:var(--text-muted);font-size:11px">지하주차장 통해 차량·보행동선 분리</span></td></tr>
+      <tr><td class="label">엘리베이터</td><td>A동 4대 / B동 2대 / C동 4대</td></tr>
+      <tr><td class="label">브릿지 통로</td><td>B동 중간 → A·C동 연결<br><span style="color:var(--text-muted);font-size:11px">3층·4층 각 1개소 / 대형 브릿지</span></td></tr>
+    </table>
+    <div class="sec-title">배후 수요</div>
+    <table class="info-table">
+      <tr><td class="label">트리니원</td><td class="highlight">2,091세대</td></tr>
+      <tr><td class="label">DH클래스트</td><td class="highlight">5,007세대</td></tr>
+      <tr><td class="label">총 배후수요</td><td class="highlight">약 7,000세대</td></tr>
+      <tr><td class="label">지하철</td><td>9호선 구반포역 <strong style="color:var(--gold)">직접 연결 확정</strong><br><span style="color:var(--text-muted);font-size:11px">지하 1층 A동 끝 / 에스컬레이터 2개<br>외부 직접 출구 / 구반포역 연결<br>인근: 아파트 커뮤니티 시설·지하주차장 연결</span></td></tr>
+    </table>
+    <div class="notice-box"><strong>협업 요청</strong><br>현재 병·의원 개원을 준비 중인 원장님들의 임대 문의가 활발히 이어지고 있습니다.<br>층·평수·희망 임대 평단가만 먼저 알려주시면 적합한 원장님께 <strong>우선적으로 브리핑</strong>해 드리겠습니다.</div>
+  </div>
+</div>
+
+<!-- SCREEN 3: 학군 정보 -->
+<div class="screen" id="screen-school">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">학군 정보</div><div class="detail-header-sub">EDUCATION · 명품 8학군</div></div></div>
+  <div class="detail-body">
+    <div class="sec-title">인근 학교</div>
+    <table class="info-table">
+      <tr><td class="label">반포초등학교</td><td>현재 휴교 중 (2028년 재개교 예정) / 우수한 학생군</td></tr>
+      <tr><td class="label">반포중학교</td><td>특목·자사고 진학률 33% 내외</td></tr>
+      <tr><td class="label">세화여자중학교</td><td>특목·자사고 진학률 50% 내외</td></tr>
+      <tr><td class="label">세화고등학교</td><td>의대 진학 연간 100~150명<br>SKY 진학률 연간 150명 내외</td></tr>
+      <tr><td class="label">세화여자고등학교</td><td>의대 진학 연간 50명 내외<br>SKY 진학률 연간 100명 내외</td></tr>
+      <tr><td class="label">덜위치칼리지 서울영국국학교</td><td>서울IB 평균 점수 1위(36.5점)<br>세계 61위 / 졸업생 90% 이상 세계 명문대 진학</td></tr>
+    </table>
+    <div class="sec-title">학군 키워드</div>
+    <div><span class="chip">명품 8학군</span><span class="chip">의대 진학</span><span class="chip">SKY 진학</span><span class="chip">특목·자사고</span><span class="chip">IB 월드스쿨</span><span class="chip">학부모 소비 집중</span></div>
+  </div>
+</div>
+
+<!-- SCREEN 4: 층별 면적 -->
+<div class="screen" id="screen-floor">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">층별 면적 & 천장고</div><div class="detail-header-sub">AREA & CEILING</div></div></div>
+  <div class="detail-body">
+    <div class="sec-title">층별 면적</div>
+    <table class="floor-table">
+      <tr><th>층</th><th>전용면적</th><th>계약면적</th></tr>
+      <tr><td>지하 1층</td><td>1,461평</td><td>3,516평</td></tr>
+      <tr><td>지상 1층</td><td>1,133평</td><td>2,727평</td></tr>
+      <tr><td>지상 2층</td><td>1,028평</td><td>2,475평</td></tr>
+      <tr><td>지상 3층</td><td>1,003평</td><td>2,415평</td></tr>
+      <tr><td>지상 4층</td><td>990평</td><td>2,384평</td></tr>
+      <tr><td>지상 5층</td><td>981평</td><td>2,362평</td></tr>
+      <tr class="total"><td>합 계</td><td>6,597평</td><td>15,877평</td></tr>
+    </table>
+    <div class="sec-title">천장고 / 층고</div>
+    <table class="floor-table">
+      <tr><th>층</th><th>천정고</th><th>층고</th></tr>
+      <tr><td>B1</td><td>3.1m</td><td>5.60m</td></tr>
+      <tr class="star"><td>1F ★</td><td>4.0m</td><td>6.00m</td></tr>
+      <tr><td>2F</td><td>3.1m</td><td>5.05m</td></tr>
+      <tr><td>3F</td><td>3.1m</td><td>5.05m</td></tr>
+      <tr><td>4F</td><td>3.1m</td><td>5.05m</td></tr>
+      <tr class="star"><td>5F ★</td><td>4.2m</td><td>6.15m</td></tr>
+    </table>
+    <div class="notice-box">★ 1F·5F는 천정고로 개방감이 우수합니다.<br>성인(180cm) 기준 약 2배 높이의 쾌적한 공간감</div>
+  </div>
+</div>
+
+<!-- SCREEN 5: 입지 특징 -->
+<div class="screen" id="screen-location">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">입지 특징</div><div class="detail-header-sub">LOCATION</div></div></div>
+  <div class="detail-body">
+    <table class="info-table">
+      <tr><td class="label">학군</td><td>세화고·세화여고·반포중 등 <strong style="color:var(--gold)">명품 8학군</strong></td></tr>
+      <tr><td class="label">교통</td><td>9호선 구반포역 <strong style="color:var(--gold)">직접 연결 확정</strong><br><span style="color:var(--text-muted);font-size:11px">지하 1층 A동 끝 / 에스컬레이터 2개</span></td></tr>
+      <tr><td class="label">독립상권</td><td>주변 대형 상권 의존도 낮아 소비 집중</td></tr>
+      <tr><td class="label">권리금</td><td class="highlight">없음</td></tr>
+    </table>
+    <div class="sec-title">현장 현황 (2026년 3월 기준)</div>
+    <div class="notice-box" style="margin-bottom:16px">현재 공사 진행 중 · 2026년 8월 준공 예정<br>공식 도면 자료 배포 이전이거나 설계변경 이전 도면이 필요하신 분은 별도 연락 주시면 <strong>사진으로 보내드리겠습니다.</strong></div>
+  </div>
+</div>
+
+<!-- SCREEN 6: 프리미엄 -->
+<div class="screen" id="screen-premium">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">프리미엄 7</div><div class="detail-header-sub">PREMIUM POINTS</div></div></div>
+  <div class="detail-body">
+    <div class="premium-list">
+      <div class="premium-item"><div class="premium-num">P1</div><div class="premium-text"><strong>탄탄한 배후 수요</strong><br>트리니원 2,091 + DH클래스트 5,007세대</div></div>
+      <div class="premium-item"><div class="premium-num">P2</div><div class="premium-text"><strong>독립 상권</strong><br>대형 상권 의존도 낮아 소비 집중</div></div>
+      <div class="premium-item"><div class="premium-num">P3</div><div class="premium-text"><strong>지하철 직접 연결</strong><br>9호선 구반포역 직접 연결 확정, 유동고객 확보</div></div>
+      <div class="premium-item"><div class="premium-num">P4</div><div class="premium-text"><strong>명품 8학군</strong><br>학생·학부모 생활 소비 수요 확보</div></div>
+      <div class="premium-item"><div class="premium-num">P5</div><div class="premium-text"><strong>우수한 소비력</strong><br>고소득 주거 기반 프리미엄 MD 구성</div></div>
+      <div class="premium-item"><div class="premium-num">P6</div><div class="premium-text"><strong>상업환경 특화설계</strong><br>쾌적한 상업환경으로 미래 가치 상승</div></div>
+      <div class="premium-item"><div class="premium-num">P7</div><div class="premium-text"><strong>전용 쇼핑 앱</strong><br>나인반포 전용 앱 개발 중 — 입점 상가 음식주문·쇼핑 통합 서비스</div></div>
+    </div>
+  </div>
+</div>
+<!-- SCREEN 7: 문의하기 -->
+<div class="screen" id="screen-contact">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">문의하기</div><div class="detail-header-sub">CONTACT</div></div></div>
+  <div class="detail-body">
+    <div class="profile-strip" style="background:var(--bg2);border-radius:12px;margin-bottom:24px;border:0.5px solid var(--border)">
+      <div class="avatar"><img src="data:image/jpeg;base64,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" alt="조우석 팀장"/></div>
+      <div class="profile-info"><div class="name">조우석 팀장</div><div class="role">래미안 트리니원 상가 나인반포</div><div class="phone"><a href="tel:010-2508-9369" style="color:var(--gold);text-decoration:none">010-2508-9369</a></div></div>
+    </div>
+    <div class="contact-btns">
+      <a class="cta-btn cta-phone" href="tel:010-2508-9369">전화 문의</a>
+      <a class="cta-btn cta-kakao" href="https://pf.kakao.com/_PlYZX">카카오톡 채널 문의</a>
+      <a class="cta-btn cta-youtube" href="https://www.youtube.com/@jb.j" target="_blank">전국분양자랑 유튜브</a>
+    </div>
+  </div>
+</div>
+<!-- SCREEN 8: 층별 도면 -->
+<div class="screen" id="screen-floor-plan">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">층별 도면</div><div class="detail-header-sub">FLOOR PLAN</div></div></div>
+  <div class="detail-body" style="padding:14px 14px 40px">
+    <div id="fp-step1">
+      <div class="sec-title" style="margin-top:0">층 선택</div>
+      <div class="fp-floor-grid">
+        <div class="fp-btn summary-btn" onclick="openPlan('summary','전층 요약 · 평단가')">📊 전층 요약 · 평단가</div>
+        <div class="fp-btn" onclick="openPlan('b1','지하 1층 (B1)')">B1</div>
+        <div class="fp-btn" onclick="openPlan('f1','1층 (1F)')">1F</div>
+        <div class="fp-btn" onclick="openPlan('f2','2층 (2F)')">2F</div>
+        <div class="fp-btn" onclick="openPlan('f3','3층 (3F)')">3F</div>
+        <div class="fp-btn" onclick="openPlan('f4','4층 (4F)')">4F</div>
+        <div class="fp-btn" onclick="openPlan('f5','5층 (5F)')">5F</div>
+      </div>
+      <div class="notice-box" style="margin-top:14px">※ 참고용 도면입니다. 설계변경 가능성 있음.<br>+ / − 버튼 또는 두 손가락으로 확대·축소 가능합니다.</div>
+    </div>
+    <div id="fp-step2" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div class="back-btn" style="width:34px;height:34px;font-size:14px" onclick="closePlan()">←</div>
+        <div>
+          <div style="font-size:15px;font-family:'Noto Serif KR',serif;font-weight:600;color:var(--text)" id="fp-title-label"></div>
+          <div style="font-size:10px;color:var(--text-muted)">두 손가락 또는 +/− 버튼으로 확대</div>
+        </div>
+      </div>
+      <div class="fp-viewer-wrap" id="fp-viewer">
+        <img class="fp-viewer-img" id="fp-img" src="" alt="도면" onload="resetZoom()"/>
+      </div>
+      <div class="fp-zoom-controls">
+        <div class="fp-zoom-btn" onclick="zoomOut()">−</div>
+        <div class="fp-zoom-label" id="fp-zoom-label">100%</div>
+        <div class="fp-zoom-btn" onclick="zoomIn()">+</div>
+        <div class="fp-reset-btn" onclick="resetZoom()">초기화</div>
+      </div>
+      <div class="notice-box" style="margin-top:12px;font-size:11px">※ 참고용 도면 · 설계변경 가능성 있음</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const screens = {main:'screen-main',basic:'screen-basic',facility:'screen-facility',school:'screen-school',floor:'screen-floor',location:'screen-location',premium:'screen-premium',contact:'screen-contact',floorplan:'screen-floor-plan',summary:'screen-summary'};
+let navStack = ['main'];
+function goTo(key) {
+  document.getElementById(screens[navStack[navStack.length-1]]).classList.remove('active');
+  navStack.push(key);
+  document.getElementById(screens[key]).classList.add('active');
+  window.scrollTo(0,0);
+  window.history.pushState({navStack:[...navStack]},'');
+}
+function goBack() {
+  if (navStack.length<=1) return;
+  document.getElementById(screens[navStack[navStack.length-1]]).classList.remove('active');
+  navStack.pop();
+  document.getElementById(screens[navStack[navStack.length-1]]).classList.add('active');
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',function(e) {
+  if (navStack.length>1) {
+    document.getElementById(screens[navStack[navStack.length-1]]).classList.remove('active');
+    navStack.pop();
+    document.getElementById(screens[navStack[navStack.length-1]]).classList.add('active');
+    window.scrollTo(0,0);
+    if (navStack.length>1) window.history.pushState({navStack:[...navStack]},'');
+  }
+});
+window.history.replaceState({navStack:['main']},'');
+
+// 도면 URL
+const G = 'https://raw.githubusercontent.com/25089369jbj/nine-banpo-images/main/';
+const floorUrls = {
+  summary: G+'1.jpg',
+  b1: G+'%EC%A1%B0%EC%9A%B0%EC%84%9D_%EB%82%98%EC%9D%B8%EB%B0%98%ED%8F%AC%20%EB%8F%84%EB%A9%B4%20%EC%88%98%EC%A0%95%202026%200423%20%EB%8B%A8%ED%86%A1%20%EC%84%B8%EB%A1%9C%ED%98%95-2.jpg',
+  f1: G+'2.jpg',
+  f2: G+'3.jpg',
+  f3: G+'4.jpg',
+  f4: G+'5.jpg',
+  f5: G+'6.jpg'
+};
+
+function openPlan(key, title) {
+  document.getElementById('fp-step1').style.display='none';
+  document.getElementById('fp-step2').style.display='block';
+  document.getElementById('fp-title-label').textContent=title;
+  document.getElementById('fp-img').src=floorUrls[key];
+  resetZoom();
+  window.scrollTo(0,0);
+}
+function closePlan() {
+  document.getElementById('fp-step2').style.display='none';
+  document.getElementById('fp-step1').style.display='block';
+  window.scrollTo(0,0);
+}
+
+// 줌
+let scale=1, posX=0, posY=0;
+const MIN_S=0.5, MAX_S=5;
+function applyTransform() {
+  document.getElementById('fp-img').style.transform=`translate(${posX}px,${posY}px) scale(${scale})`;
+  document.getElementById('fp-zoom-label').textContent=Math.round(scale*100)+'%';
+}
+function resetZoom() { scale=1; posX=0; posY=0; applyTransform(); }
+function zoomIn() {
+  const v=document.getElementById('fp-viewer');
+  const cx=v.clientWidth/2, cy=v.clientHeight/2;
+  const ns=Math.min(scale*1.4,MAX_S);
+  posX=cx-(cx-posX)*(ns/scale); posY=cy-(cy-posY)*(ns/scale); scale=ns; applyTransform();
+}
+function zoomOut() {
+  const v=document.getElementById('fp-viewer');
+  const cx=v.clientWidth/2, cy=v.clientHeight/2;
+  const ns=Math.max(scale/1.4,MIN_S);
+  posX=cx-(cx-posX)*(ns/scale); posY=cy-(cy-posY)*(ns/scale); scale=ns; applyTransform();
+}
+
+// 핀치줌+드래그+더블탭
+(function() {
+  const viewer=document.getElementById('fp-viewer');
+  let lastDist=0, isDragging=false, dragStartX, dragStartY, lastTapTime=0;
+  viewer.addEventListener('touchstart',function(e) {
+    if (e.touches.length===2) {
+      lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      e.preventDefault();
+    } else if (e.touches.length===1) {
+      const now=Date.now();
+      if (now-lastTapTime<300) { scale>1.2?resetZoom():(scale=2.5,applyTransform()); lastTapTime=0; e.preventDefault(); return; }
+      lastTapTime=now; isDragging=true;
+      dragStartX=e.touches[0].clientX-posX; dragStartY=e.touches[0].clientY-posY;
+    }
+  },{passive:false});
+  viewer.addEventListener('touchmove',function(e) {
+    if (e.touches.length===2) {
+      const dist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      const r=viewer.getBoundingClientRect();
+      const mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left;
+      const my=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
+      const ns=Math.max(MIN_S,Math.min(MAX_S,scale*(dist/lastDist)));
+      posX=mx-(mx-posX)*(ns/scale); posY=my-(my-posY)*(ns/scale); scale=ns; lastDist=dist; applyTransform(); e.preventDefault();
+    } else if (e.touches.length===1&&isDragging&&scale>1) {
+      posX=e.touches[0].clientX-dragStartX; posY=e.touches[0].clientY-dragStartY; applyTransform(); e.preventDefault();
+    }
+  },{passive:false});
+  viewer.addEventListener('touchend',function(e) { if (e.touches.length===0) isDragging=false; });
+  viewer.addEventListener('mousedown',function(e) { isDragging=true; dragStartX=e.clientX-posX; dragStartY=e.clientY-posY; e.preventDefault(); });
+  document.addEventListener('mousemove',function(e) { if (!isDragging) return; posX=e.clientX-dragStartX; posY=e.clientY-dragStartY; applyTransform(); });
+  document.addEventListener('mouseup',function() { isDragging=false; });
+  viewer.addEventListener('wheel',function(e) {
+    e.preventDefault();
+    const r=viewer.getBoundingClientRect();
+    const mx=e.clientX-r.left, my=e.clientY-r.top;
+    const d=e.deltaY>0?0.85:1.18;
+    const ns=Math.max(MIN_S,Math.min(MAX_S,scale*d));
+    posX=mx-(mx-posX)*(ns/scale); posY=my-(my-posY)*(ns/scale); scale=ns; applyTransform();
+  },{passive:false});
+})();
+</script>
+<!-- SCREEN: 전체 요약 -->
+<div class="screen" id="screen-summary">
+  <div class="detail-header"><div class="back-btn" onclick="goBack()">←</div><div><div class="detail-header-title">전체 요약</div><div class="detail-header-sub">SUMMARY SHEET</div></div></div>
+  <div class="detail-body" style="padding:14px 14px 40px">
+    <div class="sec-title" style="margin-top:0">나인반포 정보 모음</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="width:100%;border-radius:10px;overflow:hidden;border:0.5px solid var(--border);background:#fff">
+        <img src="https://raw.githubusercontent.com/25089369jbj/nine-banpo-images/main/%EC%88%98%EC%A0%95_NINE%20BANPO%20%EC%A0%95%EB%B3%B4%20%EB%AA%A8%EC%9D%8C%EC%A7%91_page-0001.jpg"
+          alt="전체 요약 1"
+          style="width:100%;display:block"
+          onerror="this.parentElement.style.display='none'"/>
+      </div>
+      <div style="width:100%;border-radius:10px;overflow:hidden;border:0.5px solid var(--border);background:#fff">
+        <img src="https://raw.githubusercontent.com/25089369jbj/nine-banpo-images/main/%EC%88%98%EC%A0%95_NINE%20BANPO%20%EC%A0%95%EB%B3%B4%20%EB%AA%A8%EC%9D%8C%EC%A7%91_page-0002%20%EB%B3%B5%EC%82%AC.jpg"
+          alt="전체 요약 2"
+          style="width:100%;display:block"
+          onerror="this.parentElement.style.display='none'"/>
+      </div>
+    </div>
+    <div class="notice-box" style="margin-top:14px">※ 참고용 자료입니다. 설계변경 등에 따라 내용이 변경될 수 있습니다.</div>
+  </div>
+</div>
+
+</body>
+</html>
